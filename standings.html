@@ -10,6 +10,13 @@
 	<meta property="og:title" content="Турнірна таблиця — ФК Полісся Житомир">
 	<meta property="og:description" content="Поточне становище клубу в УПЛ, форма команди та статистика сезону.">
 	<title>Турнірна таблиця — ФК Полісся Житомир</title>
+	<script>
+		if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+			document.documentElement.classList.add('light');
+		} else {
+			document.documentElement.classList.remove('light');
+		}
+	</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://cdn.tailwindcss.com">
 	<link rel="preconnect" href="https://www.youtube.com">
@@ -36,6 +43,10 @@
 			<div class="header-actions">
 				<aside class="live-widget" aria-label="Матч-центр"><a class="live-mini" href="matches.html#fixtures"><i class="icon fas fa-futbol" aria-hidden="true"></i><span>Матч-центр</span></a></aside>
 				<a class="button button-primary header-cta" href="matches.html#featured-match"><i class="icon fas fa-ticket" aria-hidden="true"></i>Квитки</a>
+				<button id="themeToggle" type="button" aria-label="Переключити тему сайту" class="theme-toggle p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EFF02] transition-colors">
+					<i class="fas fa-sun text-yellow-400" aria-hidden="true"></i>
+					<i class="fas fa-moon text-slate-300" aria-hidden="true"></i>
+				</button>
 				<button class="mobile-menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-nav">
 					<i class="fas fa-bars icon-open" aria-hidden="true"></i>
 					<i class="fas fa-times icon-close" aria-hidden="true"></i>
@@ -84,5 +95,6 @@
 		</footer>
 	</div>
 	<script src="assets/mobile-menu.js" defer></script>
+	<script src="assets/theme-toggle.js" defer></script>
 </body>
 </html>

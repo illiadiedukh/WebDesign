@@ -10,12 +10,20 @@
 	<meta property="og:title" content="Команда — ФК Полісся Житомир">
 	<meta property="og:description" content="Знайомтеся зі складом і тренерським штабом ФК «Полісся».">
 	<title>Команда — ФК Полісся Житомир</title>
+	<script>
+		if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+			document.documentElement.classList.add('light');
+		} else {
+			document.documentElement.classList.remove('light');
+		}
+	</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://cdn.tailwindcss.com">
 	<link rel="preconnect" href="https://www.youtube.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
 	<link rel="stylesheet" href="build/dist/tailwind.css">
 	<link rel="stylesheet" href="css/style.css">
 </head>
@@ -36,6 +44,10 @@
 			<div class="header-actions">
 				<aside class="live-widget" aria-label="Матч-центр"><a class="live-mini" href="matches.html#fixtures"><i class="icon fas fa-futbol" aria-hidden="true"></i><span>Матч-центр</span></a></aside>
 				<a class="button button-primary header-cta" href="matches.html#featured-match"><i class="icon fas fa-ticket" aria-hidden="true"></i>Квитки</a>
+				<button id="themeToggle" type="button" aria-label="Переключити тему сайту" class="theme-toggle p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EFF02] transition-colors">
+					<i class="fas fa-sun text-yellow-400" aria-hidden="true"></i>
+					<i class="fas fa-moon text-slate-300" aria-hidden="true"></i>
+				</button>
 				<button class="mobile-menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-nav">
 					<i class="fas fa-bars icon-open" aria-hidden="true"></i>
 					<i class="fas fa-times icon-close" aria-hidden="true"></i>
@@ -131,6 +143,30 @@
 				</div>
 			</section>
 
+			<section class="block-spacing" aria-labelledby="team-gallery-title">
+				<div class="content-wrap">
+					<div class="section-heading"><div><p class="eyebrow">За лаштунками гри</p><h2 id="team-gallery-title">Галерея команди</h2></div></div>
+					<div class="gallery-grid team-gallery-grid">
+						<a class="gallery-card" href="assets/images/goalkeeper.png" data-fancybox="team-gallery" data-caption="Євген Волинець під час тренування">
+							<img class="gallery-card-image" src="assets/images/goalkeeper.png" alt="Воротар ФК «Полісся» під час тренування" loading="lazy" width="168" height="226">
+							<span class="gallery-card-caption">Тренування воротаря</span>
+						</a>
+						<a class="gallery-card" href="assets/images/babenko.jpg" data-fancybox="team-gallery" data-caption="Руслан Бабенко з м’ячем на тренувальній базі">
+							<img class="gallery-card-image" src="assets/images/babenko.jpg" alt="Руслан Бабенко з м’ячем на базі команди" loading="lazy">
+							<span class="gallery-card-caption">Підготовка до матчу</span>
+						</a>
+						<a class="gallery-card" href="assets/images/nazarenko.jpg" data-fancybox="team-gallery" data-caption="Олександр Назаренко в ігровому епізоді">
+							<img class="gallery-card-image" src="assets/images/nazarenko.jpg" alt="Олександр Назаренко під час матчу" loading="lazy">
+							<span class="gallery-card-caption">Ігровий момент</span>
+						</a>
+						<a class="gallery-card" href="assets/images/filipov.jpg" data-fancybox="team-gallery" data-caption="Олександр Філіппов під час матчу">
+							<img class="gallery-card-image" src="assets/images/filipov.jpg" alt="Олександр Філіппов у матчевому епізоді" loading="lazy">
+							<span class="gallery-card-caption">На полі</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
 			<section class="block-spacing" aria-labelledby="staff-title">
 				<div class="content-wrap">
 					<div class="section-heading"><div><p class="eyebrow">Персонал клубу</p><h2 id="staff-title">Тренерський штаб та медичний персонал</h2></div></div>
@@ -150,6 +186,9 @@
 		</footer>
 	</div>
 	<script src="assets/mobile-menu.js" defer></script>
+	<script src="assets/theme-toggle.js" defer></script>
 	<script src="assets/squad-filters.js" defer></script>
+	<script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js" defer></script>
+	<script src="assets/site-interactions.js" defer></script>
 </body>
 </html>

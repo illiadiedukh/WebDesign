@@ -10,6 +10,13 @@
 	<meta property="og:title" content="ФК «Полісся» (Житомир) — Офіційний вебсайт">
 	<meta property="og:description" content="Новини, матчі, турнірне становище та життя футбольного клубу «Полісся» Житомир.">
 	<title>ФК «Полісся» (Житомир) — Офіційний вебсайт</title>
+	<script>
+		if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+			document.documentElement.classList.add('light');
+		} else {
+			document.documentElement.classList.remove('light');
+		}
+	</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://cdn.tailwindcss.com">
 	<link rel="preconnect" href="https://www.youtube.com">
@@ -37,6 +44,10 @@
 			<div class="header-actions">
 				<aside class="live-widget" aria-label="Матч-центр"><a class="live-mini" href="matches.html#fixtures"><i class="icon fas fa-futbol" aria-hidden="true"></i><span>Матч-центр</span></a></aside>
 				<a class="button button-primary header-cta" href="matches.html#featured-match"><i class="icon fas fa-ticket" aria-hidden="true"></i>Квитки</a>
+				<button id="themeToggle" type="button" aria-label="Переключити тему сайту" class="theme-toggle p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EFF02] transition-colors">
+					<i class="fas fa-sun text-yellow-400" aria-hidden="true"></i>
+					<i class="fas fa-moon text-slate-300" aria-hidden="true"></i>
+				</button>
 				<button class="mobile-menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false" aria-controls="mobile-nav">
 					<i class="fas fa-bars icon-open" aria-hidden="true"></i>
 					<i class="fas fa-times icon-close" aria-hidden="true"></i>
@@ -58,7 +69,7 @@
 			<section class="hero landing-hero" id="home" aria-labelledby="page-title">
 				<div class="hero-content">
 					<p class="eyebrow">Футбольний клуб · Житомир</p>
-					<h1 id="page-title">Полісся — це більше, ніж футбол</h1>
+					<h1 id="page-title" aria-label="Полісся — це більше, ніж футбол"><span class="typewriter-text" data-typewriter aria-hidden="true">Полісся — це більше, ніж футбол</span><span class="visually-hidden">Полісся — це більше, ніж футбол</span></h1>
 					<p class="hero-copy">Разом творимо історію нашого клубу.</p>
 					<a class="button button-primary" href="matches.html">До матчів <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
 					<a class="button" href="#matches">На полі <i class="fas fa-arrow-down" aria-hidden="true"></i></a>
@@ -166,7 +177,7 @@
 				</form>
 				<dialog id="successDialog" class="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-xl border border-[#0EFF02]/30 bg-[#101C1B] p-6 text-white shadow-2xl backdrop:bg-black/70" aria-labelledby="successDialogTitle" aria-describedby="successDialogDescription">
 					<h2 id="successDialogTitle" class="mb-3 text-xl font-bold text-[#0EFF02]" tabindex="-1">Повідомлення надіслано</h2>
-					<p id="successDialogDescription" class="my-[30px] text-sm text-white/80">Дякуємо! Вашу форму успішно заповнено.</p>
+					<p id="successDialogDescription" class="my-7.5 text-sm text-white/80">Дякуємо! Вашу форму успішно заповнено.</p>
 					<button class="button button-primary min-h-12 w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0EFF02] sm:w-auto" id="successDialogClose" type="button">Закрити</button>
 				</dialog>
 				<div class="map-wrapper w-full overflow-hidden rounded-xl shadow-lg border border-[#0EFF02]/20 my-6">
@@ -189,6 +200,8 @@
 		</footer>
 	</div>
 	<script src="assets/mobile-menu.js" defer></script>
+	<script src="assets/theme-toggle.js" defer></script>
+	<script src="assets/site-interactions.js" defer></script>
 	<script src="js/contact-validation.js" defer></script>
 </body>
 </html>
