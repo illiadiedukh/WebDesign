@@ -2482,6 +2482,15 @@ html.light .mobile-menu-toggle {
     --history-visible-count: 1;
   }
 
+  .history-slider-dot {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .history-slider-pagination {
+    gap: calc(var(--spacing-sm) / 2);
+  }
+
   .history-slide {
     flex-basis: 100%;
   }
