@@ -2274,6 +2274,45 @@ html.light .mobile-menu-toggle {
   color: #047857;
 }
 
+html.light .ticket-widget-form {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+html.light .ticket-widget-form label {
+  color: #0F172A;
+}
+
+html.light .ticket-widget-form [aria-label="Підсумкова вартість"] {
+  background: #F1F5F9;
+  border-color: #CBD5E1;
+}
+
+html.light .ticket-widget-form [aria-label="Схема стадіону"] > div {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+html.light .ticket-widget-form .ticket-pitch-surround {
+  background: #E2E8F0;
+  border-color: #CBD5E1;
+}
+
+html.light .ticket-confirm-dialog {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
+
+html.light .ticket-confirm-dialog h2 {
+  color: #047857;
+}
+
+html.light .ticket-confirm-dialog p {
+  color: #334155;
+}
+
 .landing-hero .hero-content > .eyebrow,
 .landing-hero .hero-content > h1,
 .landing-hero .hero-content > .hero-copy,

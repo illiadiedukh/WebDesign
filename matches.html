@@ -88,6 +88,107 @@
 				</div>
 			</section>
 
+			<section id="ticketsSection" data-ticket-widget class="py-12 px-4 max-w-4xl mx-auto" aria-labelledby="tickets-title">
+				<div class="mb-6">
+					<p class="eyebrow">Онлайн-бронювання</p>
+					<h2 id="tickets-title" class="ticket-widget-title text-2xl sm:text-3xl font-bold text-[#0EFF02]">Квитки на найближчі матчі</h2>
+				</div>
+
+				<form id="ticketWidget" data-ticket-form class="ticket-widget-form bg-[#101C1B] p-6 rounded-2xl border border-[#0EFF02]/20 space-y-6 shadow-xl">
+					<div class="space-y-2">
+						<label for="matchSelect" class="block font-semibold text-white">Вибір матчу</label>
+						<select id="matchSelect" data-ticket-match name="matchSelect" required class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">
+							<option value="polissya-dynamo">Полісся — Динамо (Київ)</option>
+							<option value="polissya-shakhtar">Полісся — Шахтар</option>
+							<option value="polissya-kolos">Полісся — Колос</option>
+						</select>
+					</div>
+
+					<div class="space-y-2">
+						<label for="ticketCategory" class="block font-semibold text-white">Категорія трибуни</label>
+						<select id="ticketCategory" data-ticket-category name="ticketCategory" required class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">
+							<option value="sector-1" data-price="150">Сектор 1 (150 грн)</option>
+							<option value="sector-2" data-price="200">Сектор 2 (200 грн)</option>
+							<option value="sector-3" data-price="200">Сектор 3 (200 грн)</option>
+							<option value="sector-4" data-price="200">Сектор 4 (200 грн)</option>
+							<option value="sector-5" data-price="350">Сектор 5 (350 грн)</option>
+							<option value="sector-6" data-price="350">Сектор 6 (350 грн)</option>
+							<option value="sector-7" data-price="600" selected>Сектор 7 VIP (600 грн)</option>
+							<option value="sector-8" data-price="350">Сектор 8 (350 грн)</option>
+							<option value="sector-9" data-price="350">Сектор 9 (350 грн)</option>
+							<option value="sector-10" data-price="350">Сектор 10 (350 грн)</option>
+							<option value="sector-11" data-price="200">Сектор 11 (200 грн)</option>
+							<option value="sector-12" data-price="200">Сектор 12 (200 грн)</option>
+							<option value="sector-13" data-price="150">Сектор 13 (150 грн)</option>
+							<option value="sector-14" data-price="150">Сектор 14 (150 грн)</option>
+							<option value="ultras" data-price="150" disabled>Ультрас — недоступний</option>
+							<option value="sector-16" data-price="150">Сектор 16 (150 грн)</option>
+							<option value="sector-17" data-price="200">Сектор 17 (200 грн)</option>
+							<option value="sector-18" data-price="250">Сектор 18 (250 грн)</option>
+						</select>
+					</div>
+
+					<div class="overflow-x-auto pb-2" aria-label="Схема стадіону">
+						<div class="relative min-w-190 rounded-2xl border border-white/10 bg-[#0C1112] p-4">
+							<div class="grid grid-cols-14 gap-1" role="group" aria-label="Сектори західної трибуни">
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-1" aria-label="Сектор 1">1</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-2" aria-label="Сектор 2">2</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-3" aria-label="Сектор 3">3</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-4" aria-label="Сектор 4">4</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-5" aria-label="Сектор 5">5</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-6" aria-label="Сектор 6">6</button>
+								<button type="button" class="stadium-sector min-h-16 rounded-t-xl" data-sector="sector-7" aria-label="Сектор 7 VIP">7<br><span class="text-[9px]">VIP</span></button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-8" aria-label="Сектор 8">8</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-9" aria-label="Сектор 9">9</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-10" aria-label="Сектор 10">10</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-11" aria-label="Сектор 11">11</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-12" aria-label="Сектор 12">12</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-13" aria-label="Сектор 13">13</button>
+								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-14" aria-label="Сектор 14">14</button>
+							</div>
+
+							<div class="ticket-pitch-surround grid grid-cols-[1fr_4rem] gap-3 mt-3">
+								<div class="relative flex min-h-70 items-center justify-center overflow-hidden rounded-[48%] border-8 border-slate-700/50 bg-[#101C1B]">
+									<div class="relative h-55 w-3/4 rounded-[6%] border-2 border-white/70 bg-[#163D24] shadow-inner">
+										<div class="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/70"></div>
+										<div class="absolute left-1/2 top-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white/70"></div>
+										<div class="absolute left-0 top-1/2 h-28 w-14 -translate-y-1/2 border-2 border-l-0 border-white/70"></div>
+										<div class="absolute right-0 top-1/2 h-28 w-14 -translate-y-1/2 border-2 border-r-0 border-white/70"></div>
+									</div>
+								</div>
+
+								<div class="flex min-h-70 flex-col items-stretch gap-1 border-l-4 border-slate-700/50 pl-2" role="group" aria-label="Сектори північної трибуни">
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="ultras" aria-label="Сектор Ультрас недоступний для бронювання" disabled><span class="rotate-90">Ультрас</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="sector-16" aria-label="Сектор 16"><span class="rotate-90">16</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="sector-17" aria-label="Сектор 17"><span class="rotate-90">17</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="sector-18" aria-label="Сектор 18"><span class="rotate-90">18</span></button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="space-y-2">
+						<label for="ticketCount" class="block font-semibold text-white">Кількість квитків</label>
+						<input type="number" id="ticketCount" data-ticket-count name="ticketCount" min="1" max="10" step="1" value="1" required aria-describedby="ticketError" class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">
+					</div>
+
+					<div class="p-4 bg-[#0C1112] rounded-xl border border-[#0EFF02]/30 flex justify-between items-center gap-4" aria-label="Підсумкова вартість">
+						<span class="font-semibold text-white/70">Разом</span>
+						<span id="totalPrice" data-ticket-total aria-live="polite" aria-atomic="true" class="text-2xl font-bold text-[#0EFF02]">600 грн</span>
+					</div>
+
+					<p id="ticketError" data-ticket-error class="hidden text-red-500 text-sm mt-2" aria-live="polite">Вказано некоректну кількість квитків.</p>
+
+					<button type="submit" id="buyTicketBtn" data-ticket-submit class="w-full min-h-11 bg-[#0EFF02] text-[#0C1112] font-bold py-3 rounded-xl hover:bg-[#0EFF02]/90 transition-colors focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">Забронювати квиток</button>
+				</form>
+
+				<dialog id="ticketConfirmDialog" data-ticket-dialog class="ticket-confirm-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#0EFF02]/30 bg-[#101C1B] p-6 text-white shadow-2xl backdrop:bg-black/70" aria-labelledby="ticketConfirmTitle">
+					<h2 id="ticketConfirmTitle" data-ticket-dialog-title class="mb-3 text-xl font-bold text-[#0EFF02]" tabindex="-1">Бронювання підтверджено</h2>
+					<p id="ticketConfirmText" data-ticket-confirm-text class="mb-6 text-sm text-white/80"></p>
+					<button type="button" id="ticketConfirmClose" data-ticket-dialog-close class="w-full min-h-11 rounded-xl bg-[#0EFF02] px-4 font-bold text-[#0C1112] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">Закрити</button>
+				</dialog>
+			</section>
+
 			<section class="block-spacing" id="fixtures" aria-labelledby="fixtures-title">
 				<div class="container content-wrap">
 					<div class="section-heading">
@@ -166,5 +267,6 @@
 	</div>
 	<script src="assets/mobile-menu.js" defer></script>
 	<script src="assets/theme-toggle.js" defer></script>
+	<script type="module" src="assets/ticket-widget.js"></script>
 </body>
 </html>

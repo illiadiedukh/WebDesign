@@ -15,6 +15,16 @@ function applyThemeIcons(isLight) {
   if (themeMeta) {
     themeMeta.setAttribute("content", isLight ? "#F8FAFC" : "#0C1112");
   }
+
+  document.querySelectorAll("[data-theme-video]").forEach((video) => {
+    const source = video.querySelector("source");
+    const videoUrl = isLight ? video.dataset.lightSrc : video.dataset.darkSrc;
+
+    if (source && videoUrl && !source.src.endsWith(videoUrl)) {
+      source.src = videoUrl;
+      video.load();
+    }
+  });
 }
 
 function syncTheme() {
