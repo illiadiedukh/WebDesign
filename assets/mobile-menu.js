@@ -2,7 +2,11 @@ const menuToggle = document.querySelector(".mobile-menu-toggle");
 const mobileNav = document.querySelector(".mobile-nav");
 
 if (menuToggle && mobileNav) {
+  let isMenuOpen = false;
+
   const setMenuOpen = (isOpen) => {
+    if (isMenuOpen === isOpen) return;
+    isMenuOpen = isOpen;
     mobileNav.classList.toggle("is-open", isOpen);
     mobileNav.setAttribute("aria-hidden", String(!isOpen));
     mobileNav.inert = !isOpen;
@@ -13,11 +17,12 @@ if (menuToggle && mobileNav) {
   setMenuOpen(false);
 
   menuToggle.addEventListener("click", () => {
-    setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+    setMenuOpen(!isMenuOpen);
   });
 
   mobileNav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
+    const target = event.target instanceof Element ? event.target : null;
+    if (target?.closest("a")) {
       setMenuOpen(false);
     }
   });
@@ -29,9 +34,14 @@ if (menuToggle && mobileNav) {
     }
   });
 
-  window.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
-    if (event.matches) {
-      setMenuOpen(false);
-    }
-  });
+  const desktopMedia = window.matchMedia("(min-width: 768px)");
+  const handleDesktopChange = (event) => {
+    if (event.matches) setMenuOpen(false);
+  };
+
+  if (typeof desktopMedia.addEventListener === "function") {
+    desktopMedia.addEventListener("change", handleDesktopChange);
+  } else {
+    desktopMedia.addListener(handleDesktopChange);
+  }
 }

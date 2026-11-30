@@ -3,11 +3,12 @@ const squadGrid = document.querySelector(".squad-grid");
 const emptyRosterMessage = document.querySelector("[data-roster-empty]");
 
 if (squadFilters && squadGrid && emptyRosterMessage) {
-  const filterButtons = squadFilters.querySelectorAll("[data-filter]");
-  const playerCards = squadGrid.querySelectorAll("[data-position]");
+  const filterButtons = Array.from(squadFilters.querySelectorAll("[data-filter]"));
+  const playerCards = Array.from(squadGrid.querySelectorAll("[data-position]"));
 
   squadFilters.addEventListener("click", (event) => {
-    const button = event.target.closest("[data-filter]");
+    const target = event.target instanceof Element ? event.target : null;
+    const button = target?.closest("[data-filter]");
     if (!button || !squadFilters.contains(button)) return;
 
     const filter = button.dataset.filter;
@@ -21,7 +22,9 @@ if (squadFilters && squadGrid && emptyRosterMessage) {
 
     playerCards.forEach((playerCard) => {
       const isVisible = filter === "all" || playerCard.dataset.position === filter;
-      playerCard.hidden = !isVisible;
+      if (playerCard.hidden === isVisible) {
+        playerCard.hidden = !isVisible;
+      }
       if (isVisible) visiblePlayers += 1;
     });
 

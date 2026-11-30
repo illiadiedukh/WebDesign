@@ -94,6 +94,15 @@ function isAgreementValid(control) {
 	return control.checked;
 }
 
+const fieldValidators = {
+	userName: (control) => isUsernameValid(control.value),
+	userEmail: (control) => isEmailValid(control.value),
+	userPhone: (control) => isPhoneValid(control.value),
+	userMessage: (control) => isMessageValid(control.value),
+	privacyConsent: (control) => isAgreementValid(control)
+};
+const validationStateCache = new WeakMap();
+
 function findControl(form, definition) {
 	return [definition.id, ...definition.aliases]
 		.map((id) => form.elements.namedItem(id))
@@ -107,14 +116,11 @@ function findError(form, definition) {
 }
 
 function validateField(control, definition, error) {
-	const validators = {
-		userName: () => isUsernameValid(control.value),
-		userEmail: () => isEmailValid(control.value),
-		userPhone: () => isPhoneValid(control.value),
-		userMessage: () => isMessageValid(control.value),
-		privacyConsent: () => isAgreementValid(control)
-	};
-	const isValid = validators[definition.id]();
+	const isValid = fieldValidators[definition.id](control);
+	if (validationStateCache.get(control) === isValid) {
+		return isValid;
+	}
+	validationStateCache.set(control, isValid);
 	const field = control.closest(".contact-field, .form-field, .contact-consent, .form-consent");
 
 	control.classList.toggle("border-red-500", !isValid);
@@ -136,11 +142,12 @@ document.querySelectorAll("#feedbackForm, .contact-form").forEach((form) => {
 		const error = findError(form, definition);
 
 		if (!control || !error) {
-			throw new Error(`Missing control or error message for "${definition.id}"`);
+			return null;
 		}
 
 		return { control, definition, error };
-	});
+	}).filter(Boolean);
+	if (!fields.length) return;
 	const successDialog = document.getElementById("successDialog");
 	const closeDialogButton = document.getElementById("successDialogClose");
 	const submitButton = form.querySelector('button[type="submit"], input[type="submit"]');
@@ -158,7 +165,11 @@ document.querySelectorAll("#feedbackForm, .contact-form").forEach((form) => {
 
 	if (successDialog && closeDialogButton) {
 		closeDialogButton.addEventListener("click", () => {
-			successDialog.close();
+			if (typeof successDialog.close === "function") {
+				successDialog.close();
+			} else {
+				successDialog.removeAttribute("open");
+			}
 		});
 
 		successDialog.addEventListener("close", () => {
@@ -176,17 +187,6 @@ document.querySelectorAll("#feedbackForm, .contact-form").forEach((form) => {
 			control.maxLength = 13;
 			control.addEventListener("input", () => {
 				normalizePhoneInput(control);
-				validateAfterInteraction();
-			});
-			control.addEventListener("paste", (event) => {
-				event.preventDefault();
-				const pastedText = event.clipboardData?.getData("text") ?? "";
-				const start = control.selectionStart ?? control.value.length;
-				const end = control.selectionEnd ?? start;
-
-				control.value = control.value.slice(0, start) + pastedText + control.value.slice(end);
-				const caret = start + pastedText.length;
-				normalizePhoneInput(control, caret, caret, true);
 				validateAfterInteraction();
 			});
 		} else {
@@ -224,7 +224,9 @@ document.querySelectorAll("#feedbackForm, .contact-form").forEach((form) => {
 		submissionStatus.textContent = "";
 		returnFocusTarget = event.submitter ?? submitButton;
 
-		const originalButtonContent = submitButton?.innerHTML;
+		const originalButtonNodes = submitButton
+			? Array.from(submitButton.childNodes, (node) => node.cloneNode(true))
+			: [];
 		if (submitButton) {
 			submitButton.disabled = true;
 			submitButton.setAttribute("aria-busy", "true");
@@ -284,9 +286,9 @@ document.querySelectorAll("#feedbackForm, .contact-form").forEach((form) => {
 					error.classList.remove("block");
 				});
 
-				if (successDialog && closeDialogButton) {
+				if (successDialog && closeDialogButton && typeof successDialog.showModal === "function") {
 					successDialog.showModal();
-					closeDialogButton.focus();
+					successDialog.querySelector("h2")?.focus();
 				}
 			} catch (error) {
 				console.error("Contact form submission failed:", error);
@@ -297,7 +299,9 @@ document.querySelectorAll("#feedbackForm, .contact-form").forEach((form) => {
 				if (submitButton) {
 					submitButton.disabled = false;
 					submitButton.removeAttribute("aria-busy");
-					submitButton.innerHTML = originalButtonContent;
+					submitButton.replaceChildren(
+						...originalButtonNodes.map((node) => node.cloneNode(true))
+					);
 				}
 			}
 		})();
