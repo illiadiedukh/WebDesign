@@ -57,13 +57,20 @@ if (historySlider) {
   if (viewport && slides.length && pagination && controls && previousButton && nextButton) {
     let activeIndex = 0;
     let scrollFrame = 0;
+    let resizeFrame = 0;
+    let slideOffsets = [];
     let paginationButtons = [];
 
     const getVisibleCount = () =>
       Number.parseInt(getComputedStyle(viewport).getPropertyValue("--history-visible-count"), 10) || 3;
     const getLastStart = () => Math.max(0, slides.length - getVisibleCount());
 
+    const updateSlideOffsets = () => {
+      slideOffsets = slides.map((slide) => slide.offsetLeft);
+    };
+
     const renderPagination = () => {
+      pagination.setAttribute("role", "group");
       pagination.replaceChildren();
       paginationButtons = Array.from({ length: getLastStart() + 1 }, (_, index) => {
         const button = document.createElement("button");
@@ -100,12 +107,16 @@ if (historySlider) {
 
     function goToSlide(index) {
       const nextIndex = Math.max(0, Math.min(index, getLastStart()));
-      const viewportLeft = viewport.getBoundingClientRect().left;
       updateActiveSlide(nextIndex);
-      viewport.scrollTo({
-        left: viewport.scrollLeft + slides[nextIndex].getBoundingClientRect().left - viewportLeft,
-        behavior: prefersReducedMotion.matches ? "auto" : "smooth",
-      });
+      const left = slideOffsets[nextIndex] || 0;
+      if (typeof viewport.scrollTo === "function") {
+        viewport.scrollTo({
+          left,
+          behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+        });
+      } else {
+        viewport.scrollLeft = left;
+      }
     }
 
     previousButton.addEventListener("click", () => goToSlide(activeIndex - 1));
@@ -114,10 +125,9 @@ if (historySlider) {
     viewport.addEventListener("scroll", () => {
       if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
       scrollFrame = window.requestAnimationFrame(() => {
-        const viewportLeft = viewport.getBoundingClientRect().left;
-        const closestIndex = slides.reduce((closest, slide, index) => {
-          const currentDistance = Math.abs(slide.getBoundingClientRect().left - viewportLeft);
-          const closestDistance = Math.abs(slides[closest].getBoundingClientRect().left - viewportLeft);
+        const closestIndex = slideOffsets.reduce((closest, offset, index) => {
+          const currentDistance = Math.abs(offset - viewport.scrollLeft);
+          const closestDistance = Math.abs(slideOffsets[closest] - viewport.scrollLeft);
           return currentDistance < closestDistance ? index : closest;
         }, 0);
 
@@ -137,24 +147,73 @@ if (historySlider) {
     });
 
     window.addEventListener("resize", () => {
-      renderPagination();
-      goToSlide(activeIndex);
+      if (resizeFrame) window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = window.requestAnimationFrame(() => {
+        updateSlideOffsets();
+        renderPagination();
+        goToSlide(activeIndex);
+        resizeFrame = 0;
+      });
     }, { passive: true });
 
+    updateSlideOffsets();
     renderPagination();
     updateActiveSlide(0);
     controls.hidden = false;
   }
 }
 
-if (window.Fancybox) {
-  window.Fancybox.bind("[data-fancybox]", {
-    showClass: "f-fadeIn",
-    hideClass: "f-fadeOut",
-    zoomEffect: false,
-    Images: {
-      initialSize: "fit",
-      zoom: true,
-    },
+let fancyboxLoadPromise;
+
+function loadFancybox() {
+  if (window.Fancybox) return Promise.resolve(window.Fancybox);
+  if (fancyboxLoadPromise) return fancyboxLoadPromise;
+
+  const stylesheet = document.createElement("link");
+  stylesheet.rel = "stylesheet";
+  stylesheet.href = "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css";
+  stylesheet.crossOrigin = "anonymous";
+  stylesheet.referrerPolicy = "no-referrer";
+  document.head.append(stylesheet);
+
+  fancyboxLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js";
+    script.crossOrigin = "anonymous";
+    script.referrerPolicy = "no-referrer";
+    script.onload = () => resolve(window.Fancybox);
+    script.onerror = reject;
+    document.body.append(script);
+  });
+
+  return fancyboxLoadPromise;
+}
+
+const fancyboxLinks = document.querySelectorAll("[data-fancybox]");
+
+if (fancyboxLinks.length) {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("[data-fancybox]");
+    if (!link) return;
+
+    event.preventDefault();
+    loadFancybox()
+      .then((Fancybox) => {
+        Fancybox.show(
+          [{ src: link.href, caption: link.dataset.caption || undefined }],
+          {
+            showClass: "f-fadeIn",
+            hideClass: "f-fadeOut",
+            zoomEffect: false,
+            Images: {
+              initialSize: "fit",
+              zoom: true,
+            },
+          }
+        );
+      })
+      .catch(() => {
+        window.location.assign(link.href);
+      });
   });
 }

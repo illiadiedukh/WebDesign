@@ -1,4 +1,11 @@
 const initializedWidgets = new WeakSet();
+const initializedIds = new Set(
+	Array.from(document.querySelectorAll("[id]"), (element) => element.id)
+);
+const idCounts = Array.from(document.querySelectorAll("[id]")).reduce((counts, element) => {
+	counts.set(element.id, (counts.get(element.id) || 0) + 1);
+	return counts;
+}, new Map());
 let widgetSequence = 0;
 
 const sectorBaseClasses = [
@@ -71,10 +78,8 @@ function initializeTicketWidget(root) {
 
 	function assignUniqueId(element, suffix) {
 		const currentId = element.id;
-		if (
-			currentId &&
-			Array.from(document.querySelectorAll("[id]")).filter((node) => node.id === currentId).length === 1
-		) {
+		if (currentId && (idCounts.get(currentId) || 0) === 1) {
+			initializedIds.add(currentId);
 			return currentId;
 		}
 
@@ -82,12 +87,13 @@ function initializeTicketWidget(root) {
 		let id = baseId;
 		let duplicateIndex = 1;
 
-		while (document.getElementById(id) && document.getElementById(id) !== element) {
+		while (initializedIds.has(id) && document.getElementById(id) !== element) {
 			id = `${baseId}-${duplicateIndex}`;
 			duplicateIndex += 1;
 		}
 
 		element.id = id;
+		initializedIds.add(id);
 		return id;
 	}
 
@@ -115,6 +121,8 @@ function initializeTicketWidget(root) {
 	const availability = new Map();
 	const sectorButtonsById = new Map();
 	let awaitingConfirmation = false;
+	let lastValidationSignature = "";
+	let returnFocusTarget = null;
 
 	sectorButtons.forEach((button) => {
 		const sectorId = button.dataset.sector;
@@ -199,36 +207,46 @@ function initializeTicketWidget(root) {
 			"bg-red-900/50",
 			"border-red-500/60",
 			"text-red-400",
+			"sector-state-free",
+			"sector-state-low",
+			"sector-state-full",
 			"opacity-60",
 			"pointer-events-none"
 		);
 
 		const baseLabel = button.dataset.baseAriaLabel;
-		if (state.free === 0) {
-			button.classList.add(
-				"bg-red-900/50",
-				"border-red-500/60",
-				"text-red-400",
-				"opacity-60",
-				"pointer-events-none"
-			);
+		let statusElement = button.querySelector(".sector-status");
+
+		if (button.dataset.sector === "ultras") {
+			statusElement?.remove();
+			button.classList.add("sector-state-full");
 			button.disabled = true;
 			button.setAttribute("aria-label", `${baseLabel} — місць немає`);
+			return;
+		}
+
+		if (!statusElement) {
+			statusElement = document.createElement("span");
+			statusElement.className = "sector-status";
+			statusElement.classList.add("text-white");
+			statusElement.style.color = "#FFFFFF";
+			button.append(statusElement);
+		}
+
+		if (state.free === 0) {
+			button.classList.add("sector-state-full");
+			button.disabled = true;
+			statusElement.textContent = "";
+			button.setAttribute("aria-label", `${baseLabel} — місць немає`);
 		} else if (state.free / state.capacity <= 0.25) {
-			button.classList.add(
-				"bg-amber-500/30",
-				"border-amber-500/60",
-				"text-amber-300"
-			);
+			button.classList.add("sector-state-low");
 			button.disabled = false;
+			statusElement.textContent = `${state.free} місць`;
 			button.setAttribute("aria-label", `${baseLabel} — мало вільних місць`);
 		} else {
-			button.classList.add(
-				"bg-slate-800/80",
-				"border-slate-700",
-				"text-slate-200"
-			);
+			button.classList.add("sector-state-free");
 			button.disabled = false;
+			statusElement.textContent = `${state.free} місць`;
 			button.setAttribute("aria-label", `${baseLabel} — ${state.free} вільних місць`);
 		}
 	}
@@ -243,6 +261,17 @@ function initializeTicketWidget(root) {
 			const state = availability.get(option.value);
 			if (state) option.disabled = state.free === 0;
 		});
+
+		const selectedOption = getSelectedCategoryOption();
+		if (selectedOption?.disabled) {
+			const availableOption = Array.from(categorySelect.options).find(
+				(option) => !option.disabled
+			);
+			if (availableOption) {
+				categorySelect.value = availableOption.value;
+				highlightSelectedSector();
+			}
+		}
 	}
 
 	function highlightSelectedSector() {
@@ -263,20 +292,40 @@ function initializeTicketWidget(root) {
 
 	function validateAndCalculate() {
 		const booking = getBookingState();
+		const validationSignature = [
+			booking.count,
+			booking.availableSeats,
+			booking.price,
+			matchSelect.validity.valid,
+			categorySelect.validity.valid,
+			awaitingConfirmation,
+			booking.isValid,
+		].join("|");
+
+		if (validationSignature === lastValidationSignature) return;
+		lastValidationSignature = validationSignature;
 
 		if (!booking.isValid) {
 			errorMessage.classList.remove("hidden");
-			errorMessage.textContent = booking.isCountInvalid
-				? "Вкажіть цілу кількість від 1 до 10 квитків, не більшу за залишок у секторі."
-				: booking.isPriceInvalid
-					? "Не вдалося визначити ціну вибраного сектора."
-					: "Виберіть доступний матч і сектор.";
+			if (booking.isCountInvalid) {
+				const rawCount = countInput.value.trim();
+				errorMessage.textContent =
+					rawCount === ""
+						? "Вкажіть кількість квитків від 1 до 10."
+						: !Number.isInteger(Number(rawCount))
+							? "Вкажіть ціле число квитків."
+							: "Вкажіть кількість квитків від 1 до 10, не більшу за залишок у секторі.";
+			} else if (booking.isPriceInvalid) {
+				errorMessage.textContent = "Не вдалося визначити ціну вибраного сектора.";
+			} else {
+				errorMessage.textContent = "Виберіть доступний матч і сектор.";
+			}
 			totalPrice.textContent = "—";
 			countInput.toggleAttribute("aria-invalid", booking.isCountInvalid);
 			categorySelect.toggleAttribute("aria-invalid", booking.isSelectionInvalid);
 			matchSelect.toggleAttribute("aria-invalid", !matchSelect.validity.valid);
 			submitButton.disabled = true;
-			submitButton.classList.add("opacity-60", "cursor-not-allowed");
+			submitButton.classList.add("cursor-not-allowed");
 			return;
 		}
 
@@ -286,7 +335,6 @@ function initializeTicketWidget(root) {
 		matchSelect.removeAttribute("aria-invalid");
 		totalPrice.textContent = `${booking.price * booking.count} грн`;
 		submitButton.disabled = awaitingConfirmation;
-		submitButton.classList.toggle("opacity-60", awaitingConfirmation);
 		submitButton.classList.toggle("cursor-not-allowed", awaitingConfirmation);
 	}
 
@@ -336,6 +384,7 @@ function initializeTicketWidget(root) {
 					: "квитків";
 		booking.sector.free -= booking.count;
 		awaitingConfirmation = true;
+		returnFocusTarget = submitButton;
 		updateSectorColors();
 		highlightSelectedSector();
 		validateAndCalculate();
@@ -347,6 +396,7 @@ function initializeTicketWidget(root) {
 
 		if (typeof confirmDialog.showModal === "function") {
 			confirmDialog.showModal();
+			confirmTitle?.focus();
 		} else {
 			confirmDialog.setAttribute("open", "");
 		}
@@ -361,12 +411,19 @@ function initializeTicketWidget(root) {
 		confirmDialog.removeAttribute("open");
 		awaitingConfirmation = false;
 		validateAndCalculate();
+		returnFocusTarget?.focus();
 	}
 
 	confirmClose.addEventListener("click", closeConfirmation);
 	confirmDialog.addEventListener("close", () => {
 		awaitingConfirmation = false;
 		validateAndCalculate();
+		returnFocusTarget?.focus();
+	});
+	confirmDialog.addEventListener("cancel", () => {
+		awaitingConfirmation = false;
+		validateAndCalculate();
+		returnFocusTarget?.focus();
 	});
 
 	updateSectorColors();

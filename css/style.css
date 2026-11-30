@@ -1,8 +1,6 @@
 /* ==========================================================================
    1. FONTS IMPORT & ROOT VARIABLES
    ========================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap');
-
 :root {
   color-scheme: dark;
 
@@ -12,12 +10,12 @@
   --color-bg: #0C1112;
   --color-surface: #101C1B;
   --color-text: #FFFFFF;
-  --color-text-muted: #889D92;
+  --color-text-muted: #94A3B8;
   --color-border: #0B3D22;
 
   /* Typography */
-  --font-primary: 'Inter', sans-serif;
-  --font-heading: 'Raleway', sans-serif;
+  --font-primary: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --font-heading: 'Raleway', 'Arial Black', 'Segoe UI', Arial, sans-serif;
 
   --fs-caption-sm: 9px;
   --fs-caption: 10px;
@@ -157,6 +155,21 @@ button, input, select, textarea {
   font: inherit;
 }
 
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+  border-color: #475569;
+  background: #26342E;
+  color: #94A3B8;
+  opacity: 1;
+}
+
+::placeholder {
+  color: #94A3B8;
+  opacity: 1;
+}
+
 a:focus-visible, 
 button:focus-visible, 
 input:focus-visible, 
@@ -164,6 +177,25 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-text);
+  color: var(--color-bg);
+  transform: translateY(-150%);
+  transition: transform var(--transition-fast);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
 }
 
 .icon {
@@ -218,6 +250,56 @@ textarea:focus-visible {
   color: var(--color-bg);
   transform: translateY(-2px);
   filter: brightness(0.92);
+}
+
+.stadium-sector {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  border: 1px solid #475569;
+  color: #F8FAFC;
+}
+
+.stadium-sector,
+.stadium-sector span {
+  color: #FFFFFF !important;
+}
+
+.stadium-sector.sector-state-free {
+  border-color: #94A3B8;
+  background: #1E293B;
+  color: #F8FAFC;
+}
+
+.stadium-sector.sector-state-low {
+  border-color: #F59E0B;
+  background: #4A3300;
+  color: #FFFFFF;
+}
+
+.stadium-sector.sector-state-full {
+  border-color: #EF4444;
+  background: #450A0A;
+  color: #FFFFFF;
+  cursor: not-allowed;
+}
+
+.stadium-sector .sector-status {
+  display: block;
+  max-width: 100%;
+  font-size: 9px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
+  color: #FFFFFF;
+}
+
+.ticket-confirm-dialog {
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
 }
 
 .button:not(.button-primary):hover {
@@ -525,6 +607,10 @@ textarea:focus-visible {
 .landing-hero h1 {
   max-width: 720px;
   margin-bottom: var(--spacing-lg);
+}
+
+.landing-hero h1 {
+  min-height: 1.2em;
 }
 
 .landing-hero .hero-copy {
@@ -840,6 +926,12 @@ textarea:focus-visible {
   font-size: var(--fs-sm);
 }
 
+.news-item picture,
+.facility-card picture {
+  display: block;
+  width: 100%;
+}
+
 .news-image {
   display: block;
   width: 100%;
@@ -847,6 +939,7 @@ textarea:focus-visible {
   margin-bottom: var(--spacing-md);
   border: 1px solid var(--color-border);
   object-fit: cover;
+  height: auto;
   background: linear-gradient(135deg, rgba(14,255,2,0.15), transparent 45%), 
               repeating-linear-gradient(135deg, transparent 0 26px, rgba(255,255,255,0.025) 27px 28px), 
               #202C28;
@@ -1755,6 +1848,10 @@ textarea:focus-visible {
     padding: 27px 0;
   }
 
+  .landing-hero h1 {
+    min-height: 2.4em;
+  }
+
   .news-featured h3 {
     font-size: 27px;
   }
@@ -2431,7 +2528,9 @@ html.light .ticket-confirm-dialog p {
 
 .history-slider-button:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  border-color: #475569;
+  background: #26342E;
+  color: #94A3B8;
 }
 
 .history-slider-pagination {

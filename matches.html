@@ -4,12 +4,17 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="theme-color" content="#0C1112">
+	<link rel="icon" href="/favicon.ico" sizes="any">
+	<link rel="icon" type="image/svg+xml" href="/assets/icons/logo.svg">
 	<meta name="description" content="Календар матчів, результати та турнірне становище футбольного клубу «Полісся» Житомир.">
 	<meta property="og:type" content="website">
 	<meta property="og:locale" content="uk_UA">
 	<meta property="og:title" content="Матч-центр — ФК Полісся Житомир">
 	<meta property="og:description" content="Розклад, результати матчів і турнірна таблиця ФК «Полісся».">
+	<meta property="og:url" content="https://fcpolissya.netlify.app/matches.html">
+	<meta property="og:image" content="https://fcpolissya.netlify.app/assets/icons/logo.webp">
 	<title>Матч-центр — ФК Полісся Житомир</title>
+	<link rel="canonical" href="https://fcpolissya.netlify.app/matches.html">
 	<script>
 		if (localStorage.getItem('theme') === 'light' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: light)').matches)) {
 			document.documentElement.classList.add('light');
@@ -18,18 +23,22 @@
 		}
 	</script>
 	<link rel="preconnect" href="https://fonts.googleapis.com">
-	<link rel="preconnect" href="https://cdn.tailwindcss.com">
-	<link rel="preconnect" href="https://www.youtube.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+	<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preload" as="style" href="css/style.css">
+<link rel="preload" as="style" href="build/dist/tailwind.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+	<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet"></noscript>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" onload="this.media='all'" crossorigin="anonymous" referrerpolicy="no-referrer">
+	<noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
 	<link rel="stylesheet" href="build/dist/tailwind.css">
 	<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+	<a class="skip-link" href="#main-content">Перейти до основного вмісту</a>
 	<div class="page-shell">
 		<header class="header">
-			<a class="brand" href="index.html" aria-label="ФК Полісся, на головну"><img class="brand-mark" src="assets/icons/logo.png" width="1024" height="1024" alt="Логотип футбольного клубу «Полісся» Житомир"><span class="brand-name">ПОЛІССЯ</span></a>
+			<a class="brand" href="index.html" aria-label="ФК Полісся, на головну"><img class="brand-mark" fetchpriority="high" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="114px" width="256" height="256" alt="Логотип футбольного клубу «Полісся» Житомир"><span class="brand-name">ПОЛІССЯ</span></a>
 			<nav class="header-nav" aria-label="Головна навігація">
 				<ul>
 					<li><a href="index.html">Головна</a></li>
@@ -43,7 +52,7 @@
 			<div class="header-actions">
 				<aside class="live-widget" aria-label="Матч-центр"><a class="live-mini" href="#fixtures"><i class="icon fas fa-futbol" aria-hidden="true"></i><span>Матч-центр</span></a></aside>
 				<a class="button button-primary header-cta" href="#featured-match"><i class="icon fas fa-ticket" aria-hidden="true"></i>Квитки</a>
-				<button id="themeToggle" type="button" aria-label="Переключити тему сайту" class="theme-toggle p-2 rounded-full focus:outline-none focus:ring-2 focus:ring-[#0EFF02] transition-colors">
+				<button id="themeToggle" type="button" aria-label="Переключити тему сайту" class="theme-toggle p-2 rounded-full focus:ring-2 focus:ring-[#0EFF02] transition-colors">
 					<i class="fas fa-sun text-yellow-400" aria-hidden="true"></i>
 					<i class="fas fa-moon text-slate-300" aria-hidden="true"></i>
 				</button>
@@ -63,12 +72,12 @@
 			</nav>
 		</header>
 
-		<main>
+		<main id="main-content">
 			<section class="block-spacing match-center-page" aria-labelledby="match-centre-title">
 				<div class="container content-wrap">
 					<div class="section-heading">
 						<div class="section-title">
-							<img class="section-icon" src="assets/icons/matches.svg" width="800" height="800" alt="" loading="lazy">
+							<img class="section-icon" src="assets/icons/matches.svg" width="84" height="84" alt="" loading="lazy">
 							<div><p class="eyebrow">Українська Прем'єр-Ліга · Тур 11</p><h1 id="match-centre-title">Матч-центр</h1></div>
 						</div>
 					</div>
@@ -79,11 +88,11 @@
 						</div>
 						<h2 class="visually-hidden" id="featured-match-title">Полісся — Динамо (Київ)</h2>
 						<div class="match-score">
-							<div class="team"><img class="team-crest" src="assets/icons/logo.png" width="1024" height="1024" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div>
+							<div class="team"><img class="team-crest" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="48px" width="256" height="256" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div>
 							<div class="score upcoming-score">VS</div>
 							<div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">Д</span><span>Динамо (Київ)</span></div>
 						</div>
-						<div class="match-card-bottom"><span><i class="icon fas fa-location-dot" aria-hidden="true"></i> Центральний стадіон м. Житомир</span><span>УПЛ · Тур 11</span><a class="btn button button-primary" href="#featured-match">Купити квиток <i class="icon fas fa-arrow-right" aria-hidden="true"></i></a><a class="btn button" href="#featured-match">Трансляція <i class="icon fas fa-play" aria-hidden="true"></i></a></div>
+						<div class="match-card-bottom"><span><i class="icon fas fa-location-dot" aria-hidden="true"></i> Центральний стадіон м. Житомир</span><span>УПЛ · Тур 11</span><a class="btn button button-primary" href="#ticketsSection">Купити квиток <i class="icon fas fa-arrow-right" aria-hidden="true"></i></a><span class="btn button" aria-label="Трансляція доступна незабаром">Трансляція <i class="icon fas fa-play" aria-hidden="true"></i></span></div>
 					</article>
 				</div>
 			</section>
@@ -97,7 +106,7 @@
 				<form id="ticketWidget" data-ticket-form class="ticket-widget-form bg-[#101C1B] p-6 rounded-2xl border border-[#0EFF02]/20 space-y-6 shadow-xl">
 					<div class="space-y-2">
 						<label for="matchSelect" class="block font-semibold text-white">Вибір матчу</label>
-						<select id="matchSelect" data-ticket-match name="matchSelect" required class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">
+						<select id="matchSelect" data-ticket-match name="matchSelect" required aria-describedby="ticketError" class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus:ring-2 focus:ring-[#0EFF02]">
 							<option value="polissya-dynamo">Полісся — Динамо (Київ)</option>
 							<option value="polissya-shakhtar">Полісся — Шахтар</option>
 							<option value="polissya-kolos">Полісся — Колос</option>
@@ -106,7 +115,7 @@
 
 					<div class="space-y-2">
 						<label for="ticketCategory" class="block font-semibold text-white">Категорія трибуни</label>
-						<select id="ticketCategory" data-ticket-category name="ticketCategory" required class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">
+						<select id="ticketCategory" data-ticket-category name="ticketCategory" required aria-describedby="ticketError" class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus:ring-2 focus:ring-[#0EFF02]">
 							<option value="sector-1" data-price="150">Сектор 1 (150 грн)</option>
 							<option value="sector-2" data-price="200">Сектор 2 (200 грн)</option>
 							<option value="sector-3" data-price="200">Сектор 3 (200 грн)</option>
@@ -128,7 +137,7 @@
 						</select>
 					</div>
 
-					<div class="overflow-x-auto pb-2" aria-label="Схема стадіону">
+					<div class="overflow-x-auto pb-2" role="region" tabindex="0" aria-label="Схема стадіону">
 						<div class="relative min-w-190 rounded-2xl border border-white/10 bg-[#0C1112] p-4">
 							<div class="grid grid-cols-14 gap-1" role="group" aria-label="Сектори західної трибуни">
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-1" aria-label="Сектор 1">1</button>
@@ -137,7 +146,7 @@
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-4" aria-label="Сектор 4">4</button>
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-5" aria-label="Сектор 5">5</button>
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-6" aria-label="Сектор 6">6</button>
-								<button type="button" class="stadium-sector min-h-16 rounded-t-xl" data-sector="sector-7" aria-label="Сектор 7 VIP">7<br><span class="text-[9px]">VIP</span></button>
+								<button type="button" class="stadium-sector min-h-16 rounded-t-xl text-white" data-sector="sector-7" aria-label="Сектор 7 VIP"><span class="text-white">7</span><span class="text-[9px] text-white">VIP</span></button>
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-8" aria-label="Сектор 8">8</button>
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-9" aria-label="Сектор 9">9</button>
 								<button type="button" class="stadium-sector min-h-14 rounded-t-xl" data-sector="sector-10" aria-label="Сектор 10">10</button>
@@ -158,10 +167,10 @@
 								</div>
 
 								<div class="flex min-h-70 flex-col items-stretch gap-1 border-l-4 border-slate-700/50 pl-2" role="group" aria-label="Сектори північної трибуни">
-									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="ultras" aria-label="Сектор Ультрас недоступний для бронювання" disabled><span class="rotate-90">Ультрас</span></button>
-									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="sector-16" aria-label="Сектор 16"><span class="rotate-90">16</span></button>
-									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="sector-17" aria-label="Сектор 17"><span class="rotate-90">17</span></button>
-									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl" data-sector="sector-18" aria-label="Сектор 18"><span class="rotate-90">18</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl text-white" data-sector="ultras" aria-label="Сектор Ультрас недоступний для бронювання" disabled><span class="rotate-90 text-white">Ультрас</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl text-white" data-sector="sector-16" aria-label="Сектор 16"><span class="rotate-90 text-white">16</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl text-white" data-sector="sector-17" aria-label="Сектор 17"><span class="rotate-90 text-white">17</span></button>
+									<button type="button" class="stadium-sector flex min-h-14 flex-1 items-center justify-center rounded-xl text-white" data-sector="sector-18" aria-label="Сектор 18"><span class="rotate-90 text-white">18</span></button>
 								</div>
 							</div>
 						</div>
@@ -169,23 +178,23 @@
 
 					<div class="space-y-2">
 						<label for="ticketCount" class="block font-semibold text-white">Кількість квитків</label>
-						<input type="number" id="ticketCount" data-ticket-count name="ticketCount" min="1" max="10" step="1" value="1" required aria-describedby="ticketError" class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">
+						<input type="number" id="ticketCount" data-ticket-count name="ticketCount" min="1" max="10" step="1" value="1" required aria-describedby="ticketError" class="w-full min-h-11 rounded-xl border border-white/20 bg-[#0C1112] px-4 text-white transition-colors hover:border-[#0EFF02] focus:ring-2 focus:ring-[#0EFF02]">
 					</div>
 
-					<div class="p-4 bg-[#0C1112] rounded-xl border border-[#0EFF02]/30 flex justify-between items-center gap-4" aria-label="Підсумкова вартість">
+					<div class="p-4 bg-[#0C1112] rounded-xl border border-[#0EFF02]/30 flex justify-between items-center gap-4">
 						<span class="font-semibold text-white/70">Разом</span>
-						<span id="totalPrice" data-ticket-total aria-live="polite" aria-atomic="true" class="text-2xl font-bold text-[#0EFF02]">600 грн</span>
+						<output id="totalPrice" data-ticket-total aria-live="polite" aria-atomic="true" for="ticketCount ticketCategory" class="text-2xl font-bold text-[#0EFF02]">600 грн</output>
 					</div>
 
 					<p id="ticketError" data-ticket-error class="hidden text-red-500 text-sm mt-2" aria-live="polite">Вказано некоректну кількість квитків.</p>
 
-					<button type="submit" id="buyTicketBtn" data-ticket-submit class="w-full min-h-11 bg-[#0EFF02] text-[#0C1112] font-bold py-3 rounded-xl hover:bg-[#0EFF02]/90 transition-colors focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">Забронювати квиток</button>
+					<button type="submit" id="buyTicketBtn" data-ticket-submit class="w-full min-h-11 bg-[#0EFF02] text-[#0C1112] font-bold py-3 rounded-xl hover:bg-[#0EFF02]/90 transition-colors focus:ring-2 focus:ring-[#0EFF02]">Забронювати квиток</button>
 				</form>
 
 				<dialog id="ticketConfirmDialog" data-ticket-dialog class="ticket-confirm-dialog m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-[#0EFF02]/30 bg-[#101C1B] p-6 text-white shadow-2xl backdrop:bg-black/70" aria-labelledby="ticketConfirmTitle">
 					<h2 id="ticketConfirmTitle" data-ticket-dialog-title class="mb-3 text-xl font-bold text-[#0EFF02]" tabindex="-1">Бронювання підтверджено</h2>
 					<p id="ticketConfirmText" data-ticket-confirm-text class="mb-6 text-sm text-white/80"></p>
-					<button type="button" id="ticketConfirmClose" data-ticket-dialog-close class="w-full min-h-11 rounded-xl bg-[#0EFF02] px-4 font-bold text-[#0C1112] focus-visible:outline-none focus:ring-2 focus:ring-[#0EFF02]">Закрити</button>
+					<button type="button" id="ticketConfirmClose" data-ticket-dialog-close class="w-full min-h-11 rounded-xl bg-[#0EFF02] px-4 font-bold text-[#0C1112] focus:ring-2 focus:ring-[#0EFF02]">Закрити</button>
 				</dialog>
 			</section>
 
@@ -208,19 +217,19 @@
 							<article class="match-card match-result" aria-labelledby="match-kolos-title">
 								<div class="match-card-top"><span class="status-label"><i class="icon fas fa-flag-checkered" aria-hidden="true"></i> ЗАВЕРШЕНО · УПЛ · ТУР 10</span></div>
 								<h4 class="visually-hidden" id="match-kolos-title">Полісся — Колос</h4>
-								<div class="match-score"><div class="team"><img class="team-crest" src="assets/icons/logo.png" width="1024" height="1024" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div><div class="score">2 <span>:</span> 1</div><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">К</span><span>Колос</span></div></div>
+								<div class="match-score"><div class="team"><img class="team-crest" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="48px" width="256" height="256" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div><div class="score">2 <span>:</span> 1</div><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">К</span><span>Колос</span></div></div>
 								<div class="match-card-bottom"><span>УПЛ · Тур 10</span></div>
 							</article>
 							<article class="match-card match-result" aria-labelledby="match-veres-title">
 								<div class="match-card-top"><span class="status-label"><i class="icon fas fa-flag-checkered" aria-hidden="true"></i> ЗАВЕРШЕНО · УПЛ · ТУР 9</span></div>
 								<h4 class="visually-hidden" id="match-veres-title">Верес — Полісся</h4>
-								<div class="match-score"><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">В</span><span>Верес</span></div><div class="score">0 <span>:</span> 1</div><div class="team"><img class="team-crest" src="assets/icons/logo.png" width="1024" height="1024" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div></div>
+								<div class="match-score"><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">В</span><span>Верес</span></div><div class="score">0 <span>:</span> 1</div><div class="team"><img class="team-crest" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="48px" width="256" height="256" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div></div>
 								<div class="match-card-bottom"><span>УПЛ · Тур 9</span></div>
 							</article>
 							<article class="match-card match-result" aria-labelledby="match-novyi-rozdil-title">
 								<div class="match-card-top"><span class="status-label"><i class="icon fas fa-flag-checkered" aria-hidden="true"></i> ЗАВЕРШЕНО · КУБОК УКРАЇНИ · 1/8 ФІНАЛУ</span></div>
 								<h4 class="visually-hidden" id="match-novyi-rozdil-title">Полісся – Новий Розділ</h4>
-								<div class="match-score"><div class="team"><img class="team-crest" src="assets/icons/logo.png" width="1024" height="1024" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div><div class="score upcoming-score" aria-label="Перемога ФК Полісся">ВИХІД<br>ДАЛІ</div><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">Н</span><span>Новий Розділ</span></div></div>
+								<div class="match-score"><div class="team"><img class="team-crest" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="48px" width="256" height="256" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div><div class="score upcoming-score" aria-label="Перемога ФК Полісся">ВИХІД<br>ДАЛІ</div><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">Н</span><span>Новий Розділ</span></div></div>
 								<div class="match-card-bottom"><span>Кубок України · 1/8 фіналу</span><a class="text-link" href="news-polissya-novyi-rozdil.html">Огляд матчу <i class="icon fas fa-arrow-right" aria-hidden="true"></i></a></div>
 							</article>
 						</div>
@@ -232,7 +241,7 @@
 							<article class="match-card" aria-labelledby="match-shakhtar-title">
 								<div class="match-card-top"><span class="status-label"><i class="icon fas fa-calendar-days" aria-hidden="true"></i> АНОНС · УПЛ · ТУР 12</span></div>
 								<h4 class="visually-hidden" id="match-shakhtar-title">Полісся — Шахтар</h4>
-								<div class="match-score"><div class="team"><img class="team-crest" src="assets/icons/logo.png" width="1024" height="1024" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div><div class="score upcoming-score">VS</div><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">Ш</span><span>Шахтар</span></div></div>
+								<div class="match-score"><div class="team"><img class="team-crest" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="48px" width="256" height="256" alt="Емблема ФК Полісся" loading="lazy"><span>Полісся</span></div><div class="score upcoming-score">VS</div><div class="team"><span class="team-crest team-crest-muted" aria-hidden="true">Ш</span><span>Шахтар</span></div></div>
 								<div class="match-card-bottom"><span>УПЛ · Тур 12</span><a href="#featured-match">Квитки <i class="icon fas fa-ticket" aria-hidden="true"></i></a></div>
 							</article>
 						</div>
@@ -242,10 +251,10 @@
 
 			<section class="block-spacing" aria-labelledby="table-title">
 				<div class="container content-wrap">
-					<div class="section-heading"><div class="section-title"><img class="section-icon" src="assets/icons/table.svg" width="730" height="730" alt="" loading="lazy"><div><p class="eyebrow">Українська Прем'єр-Ліга</p><h2 id="table-title">Турнірна таблиця</h2></div></div></div>
+					<div class="section-heading"><div class="section-title">					<img class="section-icon" src="assets/icons/table.svg" width="84" height="84" alt="" loading="lazy"><div><p class="eyebrow">Українська Прем'єр-Ліга</p><h2 id="table-title">Турнірна таблиця</h2></div></div></div>
 					<div class="standings-widget-wrap" role="region" aria-label="Інтерактивна турнірна таблиця УПЛ">
 						<div class="sofascore-standings">
-							<iframe id="sofa-standings-embed-384-97214" src="https://widgets.sofascore.com/en/embed/tournament/384/season/97214/standings/Premier%20League%2026%2F27?widgetTitle=Premier%20League%2026%2F27&amp;showCompetitionLogo=true" title="Турнірна таблиця Прем'єр-ліги 2026/27 від SofaScore" loading="lazy" scrolling="no" frameborder="0"></iframe>
+							<iframe id="sofa-standings-embed-384-97214" data-lazy-src="https://widgets.sofascore.com/en/embed/tournament/384/season/97214/standings/Premier%20League%2026%2F27?widgetTitle=Premier%20League%2026%2F27&amp;showCompetitionLogo=true" title="Турнірна таблиця Прем'єр-ліги 2026/27 від SofaScore" loading="lazy"></iframe>
 							<p class="sofascore-attribution">Standings provided by <a target="_blank" rel="noopener noreferrer" href="https://www.sofascore.com/football/tournament/ukraine/premier-league/218#id:97214">Sofascore</a></p>
 						</div>
 					</div>
@@ -257,7 +266,7 @@
 		<footer class="footer">
 			<div class="footer-main">
 				<h2 class="visually-hidden">Інформація про клуб</h2>
-				<div class="footer-brand"><a class="brand" href="index.html" aria-label="ФК Полісся, на початок сторінки"><img class="brand-mark" src="assets/icons/logo.png" width="1024" height="1024" alt="Логотип футбольного клубу «Полісся» Житомир" loading="lazy"><span class="brand-name">ПОЛІССЯ</span></a><p>Житомир. Наш клуб. Наша сила.</p><p>Офіційний цифровий хаб Житомирського футбольного клубу «Полісся», який об'єднує вболівальників, висвітлює життя першої команди, діяльність юнацької академії та розвитку інфраструктури.</p></div>
+				<div class="footer-brand"><a class="brand" href="index.html" aria-label="ФК Полісся, на початок сторінки"><img class="brand-mark" fetchpriority="high" src="assets/icons/logo-256.webp" srcset="assets/icons/logo-256.webp 256w, assets/icons/logo-512.webp 512w" sizes="114px" width="256" height="256" alt="Логотип футбольного клубу «Полісся» Житомир" loading="lazy"><span class="brand-name">ПОЛІССЯ</span></a><p>Житомир. Наш клуб. Наша сила.</p><p>Офіційний цифровий хаб Житомирського футбольного клубу «Полісся», який об'єднує вболівальників, висвітлює життя першої команди, діяльність юнацької академії та розвитку інфраструктури.</p></div>
 				<nav class="footer-column" aria-label="Навігація клубом"><h3>Клуб</h3><a href="index.html">Головна</a><a href="news.html">Новини</a><a href="matches.html">Матчі</a><a href="team.html">Команда</a><a href="club.html">Про клуб</a><a href="standings.html">Турнірна таблиця</a></nav>
 				<nav class="footer-column" aria-label="Інформація"><h3>Інформація</h3><a href="index.html#contact">Контакти</a><a href="index.html#contact">Партнерам</a><a href="index.html#contact">Пресслужба</a></nav>
 				<nav class="footer-column footer-social" aria-label="Соціальні мережі"><h3>Соціальні мережі</h3><a href="https://www.instagram.com/" aria-label="Instagram ФК Полісся">Instagram ↗</a><a href="https://www.facebook.com/" aria-label="Facebook ФК Полісся">Facebook ↗</a><a href="https://www.youtube.com/" aria-label="YouTube ФК Полісся">YouTube ↗</a></nav>
@@ -267,6 +276,7 @@
 	</div>
 	<script src="assets/mobile-menu.js" defer></script>
 	<script src="assets/theme-toggle.js" defer></script>
-	<script type="module" src="assets/ticket-widget.js"></script>
+	<script src="assets/ticket-widget.js" defer></script>
+	<script src="assets/lazy-third-party.js" defer></script>
 </body>
 </html>
