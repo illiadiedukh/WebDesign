@@ -1,6 +1,5 @@
 const themeToggle = document.querySelector("#themeToggle");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
-const mobileMedia = window.matchMedia("(max-width: 767px)");
 const reducedMotionMedia = window.matchMedia("(prefers-reduced-motion: reduce)");
 const themeVideos = Array.from(document.querySelectorAll("[data-theme-video]"));
 
@@ -21,12 +20,11 @@ function applyThemeIcons(isLight) {
 
   themeVideos.forEach((video) => {
     const videoUrl = isLight ? video.dataset.lightSrc : video.dataset.darkSrc;
-    const shouldPause = !videoUrl || mobileMedia.matches || reducedMotionMedia.matches;
+    const shouldPause = !videoUrl || reducedMotionMedia.matches;
 
     if (shouldPause) {
       if (!video.paused) video.pause();
       if (video.hasAttribute("src")) video.removeAttribute("src");
-      if (video.hasAttribute("autoplay")) video.removeAttribute("autoplay");
       return;
     }
 
@@ -44,11 +42,9 @@ function syncTheme() {
 
 syncTheme();
 
-if (typeof mobileMedia.addEventListener === "function") {
-  mobileMedia.addEventListener("change", syncTheme);
+if (typeof reducedMotionMedia.addEventListener === "function") {
   reducedMotionMedia.addEventListener("change", syncTheme);
 } else {
-  mobileMedia.addListener(syncTheme);
   reducedMotionMedia.addListener(syncTheme);
 }
 
